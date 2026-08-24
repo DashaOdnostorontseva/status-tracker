@@ -9,7 +9,7 @@ from src.schemas.tender import TenderCreate, TenderStatusUpdate
 # Разрешенные переходы state-machine. WON и LOST — терминальные.
 ALLOWED_TRANSITIONS: dict[TenderStatus, frozenset[TenderStatus]] = {
     TenderStatus.DRAFT: frozenset({TenderStatus.ACTIVE}),
-    TenderStatus.ACTIVE: frozenset({TenderStatus.WON, TenderStatus.LOST}),
+    TenderStatus.ACTIVE: frozenset({TenderStatus.ACTIVE, TenderStatus.WON, TenderStatus.LOST}),
     TenderStatus.WON: frozenset(),
     TenderStatus.LOST: frozenset(),
 }
